@@ -1,0 +1,20 @@
+# Netlify hosts ONLY the React frontend (the "client" folder).
+# The Express API + PostgreSQL must run elsewhere (e.g. Render, Railway, a VPS).
+# In Netlify → Site configuration → Environment variables, set:
+#   VITE_API_URL = https://<your-api-host>        (no trailing slash, no /api)
+# and on the API set CLIENT_ORIGIN = https://<your-site>.netlify.app
+# See docs/DEPLOYMENT.md → "Netlify (frontend) + Render (API + database)".
+
+[build]
+  base    = "client"          # install and build inside client/, where vite is listed
+  command = "npm run build"
+  publish = "dist"            # relative to base → client/dist
+
+[build.environment]
+  NODE_VERSION = "22"         # Vite 8 needs Node 20.19+ / 22.12+
+
+# React Router: serve index.html for every page URL (e.g. /map, /stations/4)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

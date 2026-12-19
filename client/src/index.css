@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { @apply bg-slate-50 text-navy-900 font-sans; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { @apply bg-volt-400/40; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-volt-400 focus-visible:ring-offset-2
+          disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-volt-400 text-navy-950 shadow-sm hover:bg-volt-300 hover:shadow-glow active:scale-[.98]; }
+  .btn-dark { @apply btn bg-navy-900 text-white hover:bg-navy-800; }
+  .btn-outline { @apply btn border border-slate-300 bg-white text-navy-800 hover:border-navy-400 hover:bg-slate-50; }
+  .btn-ghost { @apply btn text-navy-700 hover:bg-slate-100; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-500; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .card-dark { @apply rounded-2xl border border-white/10 bg-navy-900/70 backdrop-blur; }
+
+  .label { @apply mb-1.5 block text-sm font-medium text-navy-700; }
+  .input { @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900
+           placeholder:text-slate-400 transition focus:border-volt-500 focus:outline-none focus:ring-4 focus:ring-volt-400/20
+           disabled:bg-slate-100; }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-400/20; }
+  .field-error { @apply mt-1 text-xs font-medium text-red-600; }
+
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+  .table-wrap { @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white; }
+  .table { @apply min-w-full divide-y divide-slate-200 text-sm; }
+  .table th { @apply bg-slate-50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 whitespace-nowrap; }
+  .table td { @apply px-4 py-3 align-middle text-navy-800; }
+  .table tbody tr { @apply hover:bg-slate-50/70; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* Leaflet tweaks */
+.leaflet-container { font-family: inherit; z-index: 0; }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 10px 30px -10px rgba(11,21,40,.35); }
+.leaflet-popup-content { margin: 12px 14px; }
+.cf-marker { background: transparent; border: none; }
+.cf-pin {
+  width: 36px; height: 36px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center; border: 3px solid #fff;
+  box-shadow: 0 6px 14px -4px rgba(11,21,40,.5); transition: transform .15s;
+}
+.cf-pin > span { transform: rotate(45deg); color: #0b1528; font-weight: 800; font-size: 12px; }
+.cf-pin.available { background: #22e58b; }
+.cf-pin.busy { background: #f59e0b; }
+.cf-pin.offline { background: #94a3b8; }
+.cf-pin.selected { transform: rotate(-45deg) scale(1.2); border-color: #0b1528; }
+.cf-user-dot { width: 18px; height: 18px; border-radius: 9999px; background: #3b82f6; border: 3px solid white; box-shadow: 0 0 0 6px rgba(59,130,246,.25); }

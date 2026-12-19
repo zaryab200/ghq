@@ -1,0 +1,14 @@
+{
+  "name": "chargefinder-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser end-to-end checks (headless Chrome via playwright-core). Run against a freshly seeded database.",
+  "scripts": {
+    "test": "node browser.test.mjs",
+    "test:features": "node features.test.mjs",
+    "test:all": "node browser.test.mjs && node features.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
