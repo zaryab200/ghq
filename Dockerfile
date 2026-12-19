@@ -15,5 +15,6 @@ RUN npm ci --omit=dev
 COPY server/ ./
 COPY --from=client /app/client/dist /app/client/dist
 EXPOSE 5000
-# Apply pending migrations, load sample data once if SEED_IF_EMPTY=true, then start the API
-CMD ["npm", "run", "start:prod"]
+# Start the API right away (hosts such as Vercel need the port open within ~30 s), and in
+# parallel apply pending migrations and load sample data once if SEED_IF_EMPTY=true.
+CMD ["sh", "-c", "node src/index.js & node src/db/deploy.js; wait"]
