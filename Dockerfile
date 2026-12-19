@@ -15,5 +15,5 @@ RUN npm ci --omit=dev
 COPY server/ ./
 COPY --from=client /app/client/dist /app/client/dist
 EXPOSE 5000
-# Apply pending migrations, then start the API
-CMD ["sh", "-c", "node src/db/migrate.js && node src/index.js"]
+# Apply pending migrations, load sample data once if SEED_IF_EMPTY=true, then start the API
+CMD ["npm", "run", "start:prod"]
